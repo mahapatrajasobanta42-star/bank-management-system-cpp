@@ -1,0 +1,14 @@
+# Compiled Executables
+*.exe
+*.out
+*.o
+*.obj
+
+# Local Data Files
+*.dat
+
+# IDE configurations
+.vscode/
+.idea/
+*.layout
+*.depend

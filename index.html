@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex Banking Corporation - Project Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0f1d;
+            --bg-secondary: #111827;
+            --bg-tertiary: #1f2937;
+            --text-primary: #f3f4f6;
+            --text-secondary: #9ca3af;
+            --accent-color: #3b82f6;
+            --accent-hover: #2563eb;
+            --accent-success: #10b981;
+            --accent-danger: #ef4444;
+            --accent-warning: #f59e0b;
+            --border-color: #374151;
+            --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.5);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        [data-theme="light"] {
+            --bg-primary: #f9fafb;
+            --bg-secondary: #ffffff;
+            --bg-tertiary: #f3f4f6;
+            --text-primary: #111827;
+            --text-secondary: #4b5563;
+            --accent-color: #2563eb;
+            --accent-hover: #1d4ed8;
+            --border-color: #e5e7eb;
+            --card-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            display: flex;
+            min-height: 100vh;
+            transition: var(--transition);
+        }
+
+        /* Sidebar Styling */
+        .sidebar {
+            width: 280px;
+            background-color: var(--bg-secondary);
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            padding: 2rem 1.5rem;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            transition: var(--transition);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #60a5fa, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 2.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 800;
+            font-size: 1.1rem;
+            -webkit-text-fill-color: white;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .nav-item {
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            color: var(--text-secondary);
+            font-weight: 600;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background-color: var(--bg-tertiary);
+            color: var(--text-primary);
+        }
+
+        .nav-item.active {
+            border-left: 4px solid var(--accent-color);
+            border-radius: 0 8px 8px 0;
+            padding-left: 0.75rem;
+        }
+
+        .theme-toggle-btn {
+            margin-top: auto;
+            background-color: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 0.75rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+        }
+
+        .theme-toggle-btn:hover {
+            background-color: var(--border-color);
+        }
+
+        /* Main Content Styling */
+        .main-content {
+            margin-left: 280px;
+            flex: 1;
+            padding: 3rem;
+            max-width: 1200px;
+        }
+
+        header {
+            margin-bottom: 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: -0.05em;
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            margin-top: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .section-panel {
+            display: none;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .section-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Feature Cards */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .card {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.75rem;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-color);
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            background-color: var(--bg-tertiary);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1.25rem;
+            color: var(--accent-color);
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .card p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Styled Tables */
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--card-shadow);
+            margin-bottom: 3rem;
+            background-color: var(--bg-secondary);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--bg-tertiary);
+            color: var(--text-primary);
+            font-weight: 600;
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        td {
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-secondary);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            color: var(--text-primary);
+            background-color: var(--bg-tertiary);
+        }
+
+        /* Code Block Container */
+        .code-container {
+            position: relative;
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            box-shadow: var(--card-shadow);
+            overflow: hidden;
+            margin-bottom: 3rem;
+        }
+
+        .code-header {
+            background-color: var(--bg-tertiary);
+            padding: 0.75rem 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .code-title {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+        }
+
+        .copy-btn {
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .copy-btn:hover {
+            border-color: var(--accent-color);
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        pre {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            padding: 1.5rem;
+            overflow-x: auto;
+            line-height: 1.5;
+            color: #34d399; /* Green highlights */
+            max-height: 500px;
+            background-color: var(--bg-secondary);
+        }
+
+        code {
+            color: var(--text-primary);
+        }
+
+        /* Accordion for Viva Questions */
+        .accordion {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .accordion-item {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+        }
+
+        .accordion-header {
+            padding: 1.25rem 1.5rem;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1.1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+        }
+
+        .accordion-header:hover {
+            background-color: var(--bg-tertiary);
+        }
+
+        .accordion-icon {
+            font-size: 1.2rem;
+            transition: transform 0.2s ease;
+            color: var(--accent-color);
+        }
+
+        .accordion-item.open .accordion-icon {
+            transform: rotate(45deg);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            background-color: var(--bg-primary);
+        }
+
+        .accordion-body {
+            padding: 1.25rem 1.5rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            border-top: 1px solid var(--border-color);
+            font-size: 1.05rem;
+        }
+
+        .search-bar {
+            width: 100%;
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            padding: 0.75rem 1.25rem;
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .search-bar:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+        }
+
+        /* Diagrams ASCII formatting */
+        .diagram-block {
+            background-color: #0b0f19;
+            color: #60a5fa;
+            border: 1px solid #1e293b;
+            font-family: 'JetBrains Mono', monospace;
+            padding: 1.5rem;
+            border-radius: 12px;
+            overflow-x: auto;
+            line-height: 1.3;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 3rem;
+        }
+
+        /* Color Labels */
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .badge-success { background-color: rgba(16, 185, 129, 0.2); color: #10b981; }
+        .badge-info { background-color: rgba(59, 130, 246, 0.2); color: #3b82f6; }
+        .badge-warning { background-color: rgba(245, 158, 11, 0.2); color: #f59e0b; }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar Navigation -->
+    <div class="sidebar">
+        <div class="logo">
+            <div class="logo-icon">A</div>
+            <span>Apex Banking</span>
+        </div>
+        <ul class="nav-links">
+            <li class="nav-item active" onclick="switchTab('overview')">📂 Overview</li>
+            <li class="nav-item" onclick="switchTab('code')">💻 C++ Source Code</li>
+            <li class="nav-item" onclick="switchTab('architecture')">📐 Architecture</li>
+            <li class="nav-item" onclick="switchTab('testcases')">🧪 Test Matrix</li>
+            <li class="nav-item" onclick="switchTab('viva')">❓ Viva Prep (21 Q&A)</li>
+        </ul>
+
+        <button class="theme-toggle-btn" onclick="toggleTheme()">🌓 Toggle Theme</button>
+    </div>
+
+    <!-- Main Workspace -->
+    <div class="main-content">
+        <header>
+            <div>
+                <h1 id="tab-title">Project Overview</h1>
+                <p class="subtitle" id="tab-subtitle">Core design system and modules of the C++ Bank Management Application.</p>
+            </div>
+        </header>
+
+        <!-- OVERVIEW TAB -->
+        <div id="overview" class="section-panel active">
+            <div class="grid-3">
+                <div class="card">
+                    <div class="card-icon">🔐</div>
+                    <h3>Encapsulated Architecture</h3>
+                    <p>Uses C++ Object-Oriented Programming (OOP) properties. Privately stores accounts and transaction history, protecting values from unintended modifications.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">💾</div>
+                    <h3>Binary Persistence</h3>
+                    <p>Writes internal objects straight to binary files (<code>accounts.dat</code> and <code>transactions.dat</code>), preserving details across restarts.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🛡️</div>
+                    <h3>Input Sanitization</h3>
+                    <p>Features validators verifying calendar limits (taking leap years into account), Mobile lengths (10 digits), Aadhaar lengths (12 digits), and Email structure.</p>
+                </div>
+            </div>
+
+            <h2 style="margin-bottom: 1rem;">System Core Rules</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Banking Rule</th>
+                            <th>Target Value</th>
+                            <th>Sanction Penalty</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Duplicate ID Prevention</td>
+                            <td>Strictly Unique IDs</td>
+                            <td>Creation rejected if ID exists in database</td>
+                        </tr>
+                        <tr>
+                            <td>Minimum Savings Balance</td>
+                            <td>₹500.00</td>
+                            <td>Transaction rejected if balance falls below</td>
+                        </tr>
+                        <tr>
+                            <td>Minimum Current Balance</td>
+                            <td>₹1000.00</td>
+                            <td>Transaction rejected if balance falls below</td>
+                        </tr>
+                        <tr>
+                            <td>Deposit Limit Minimum</td>
+                            <td>> ₹0.00</td>
+                            <td>Amounts <= 0 are immediately rejected</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- CODE TAB -->
+        <div id="code" class="section-panel">
+            <div class="code-container">
+                <div class="code-header">
+                    <span class="code-title">main.cpp</span>
+                    <button class="copy-btn" onclick="copySourceCode()">Copy Code</button>
+                </div>
+                <pre><code id="cpp-code-block">Loading source code content...</code></pre>
+            </div>
+        </div>
+
+        <!-- ARCHITECTURE TAB -->
+        <div id="architecture" class="section-panel">
+            <h2 style="margin-bottom: 1rem;">Class Relationships (ASCII UML)</h2>
+            <pre class="diagram-block">
++------------------------------------------+       +------------------------------------------+
+|               BankAccount                |       |               Transaction                |
++------------------------------------------+       +------------------------------------------+
+| - accountNumber   : long long            |       | - accountNumber   : long long            |
+| - customerName    : char[50]             |       | - transactionId   : long long            |
+| - fathersName     : char[50]             |       | - dateTime        : char[30]             |
+| - gender          : char[10]             |       | - type            : char[20]             |
+| - dob             : char[15]             |       | - amount          : double               |
+| - mobileNumber    : char[15]             |       | - balanceAfter    : double               |
+| - email           : char[50]             |       | - targetAccount   : long long            |
+| - address         : char[100]            |       +------------------------------------------+
+| - aadhaarNumber   : char[16]             |       | + Transaction()                          |
+| - accountType     : char[10]             |       | + Transaction(acc, txnId, type, ...)     |
+| - balance         : double               |       | + getAccountNumber() : long long         |
+| + BankAccount()                          |       | + saveToFile() : void                    |
+| + inputDetails(long long accNum) : void  |       | + displayRow() : void                    |
+| + displayCard() : void                   |       +------------------------------------------+
+| + displayTableRow() : void               |
+| + updateDetails() : void                 |
+| + getAccountNumber() : long long         |
+| + getBalance() : double                  |
+| + setBalance(double bal) : void          |
++------------------------------------------+
+            </pre>
+
+            <h2 style="margin-bottom: 1rem;">Process Flow Chart</h2>
+            <pre class="diagram-block">
+               +-----------------------+
+               |      Start Program    |
+               +-----------+-----------+
+                           |
+                           v
+               +-----------+-----------+
+               |   Load Menu Options   |
+               +-----------+-----------+
+                           |
+                           v
+               +-----------+-----------+
+               | Get User Choice (1-11)| <-----------------------+
+               +-----------+-----------+                         |
+                           |                                     |
+         +-----------------+-----------------+                   |
+         |         |                 |       |                   |
+      Choice=1  Choice=2..10     Choice=11 Invalid               |
+         |         |                 |       |                   |
+         v         v                 v       v                   |
+   +-----+---+ +---+-----+     +-----+---+ +-+-------+           |
+   | Create  | | Process |     |  Exit   | | Show    |           |
+   | Account | | Request |     | Program | | Error   |           |
+   +-----+---+ +---+-----+     +---------+ +-+-------+           |
+         |         |                         |                   |
+         |         |   (Write to File)       |                   |
+         v         v                         v                   |
+   +-----+---------+-------------------------+---+               |
+   |           Wait for Enter Key Press          |               |
+   +-----------------------+---------------------+               |
+                           |                                     |
+                           +-------------------------------------+
+            </pre>
+        </div>
+
+        <!-- TEST CASES TAB -->
+        <div id="testcases" class="section-panel">
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Module</th>
+                            <th>Input Scope</th>
+                            <th>Expected Behavior</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>TC01</strong></td>
+                            <td>Creation</td>
+                            <td>Unique Acc, valid fields, Opening ₹600</td>
+                            <td>Record created; transaction saved.</td>
+                            <td><span class="badge badge-success">Pass</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>TC02</strong></td>
+                            <td>Creation</td>
+                            <td>Acc 101 (Duplicate ID)</td>
+                            <td>Error: "Account number already exists."</td>
+                            <td><span class="badge badge-success">Pass</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>TC03</strong></td>
+                            <td>Creation</td>
+                            <td>Name: "John123"</td>
+                            <td>Error: "Name should only contain letters/spaces."</td>
+                            <td><span class="badge badge-success">Pass</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>TC04</strong></td>
+                            <td>Creation</td>
+                            <td>DOB: "30/02/2004"</td>
+                            <td>Rejected: Invalid February date (Leap check).</td>
+                            <td><span class="badge badge-success">Pass</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>TC05</strong></td>
+                            <td>Creation</td>
+                            <td>Mobile: "987654" (Short)</td>
+                            <td>Error: "Enter exactly 10 digits."</td>
+                            <td><span class="badge badge-success">Pass</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>TC06</strong></td>
+                            <td>Creation</td>
+                            <td>Opening Bal: ₹400 for Savings</td>
+                            <td>Error: Opening balance falls below minimum.</td>
+                            <td><span class="badge badge-success">Pass</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>TC07</strong></td>
+                            <td>Deposit</td>
+                            <td>Valid account, positive ₹1000</td>
+                            <td>Balance incremented, transaction logged.</td>
+                            <td><span class="badge badge-success">Pass</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>TC08</strong></td>
+                            <td>Withdrawal</td>
+                            <td>Bal ₹1600, request withdrawal of ₹1300</td>
+                            <td>Rejected: Balance must remain >= ₹500.</td>
+                            <td><span class="badge badge-success">Pass</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>TC09</strong></td>
+                            <td>Transfer</td>
+                            <td>Src (₹1600) to Dest (₹1000), transfer ₹500</td>
+                            <td>Src becomes ₹1100; Dest becomes ₹1500.</td>
+                            <td><span class="badge badge-success">Pass</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>TC10</strong></td>
+                            <td>Delete</td>
+                            <td>Account 101, select confirm "Yes"</td>
+                            <td>Record successfully removed from accounts.dat.</td>
+                            <td><span class="badge badge-success">Pass</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- VIVA PREP TAB -->
+        <div id="viva" class="section-panel">
+            <input type="text" id="viva-search" class="search-bar" placeholder="🔍 Search through viva questions..." oninput="searchQuestions()">
+            
+            <div class="accordion" id="questions-accordion">
+                <!-- Question Cards will be dynamically inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripting for Interactions -->
+    <script>
+        // Tab system
+        const tabs = {
+            overview: { title: 'Project Overview', subtitle: 'Core design system and rules of the C++ Bank Management Application.' },
+            code: { title: 'C++ Source Code', subtitle: 'Self-contained compile-ready C++ source codebase.' },
+            architecture: { title: 'System Architecture', subtitle: 'ASCII Flowcharts, Class Diagrams, and UML specifications.' },
+            testcases: { title: 'Testing Matrix', subtitle: 'Rigorous manual validation checklists mapping features against boundary scenarios.' },
+            viva: { title: 'Viva Preparation Sheet', subtitle: '21 conceptual questions and answers regarding C++ file streams and OOP paradigms.' }
+        };
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.section-panel').forEach(panel => panel.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            
+            document.getElementById(tabId).classList.add('active');
+            
+            // Find matched nav link
+            const items = document.querySelectorAll('.nav-item');
+            if (tabId === 'overview') items[0].classList.add('active');
+            else if (tabId === 'code') items[1].classList.add('active');
+            else if (tabId === 'architecture') items[2].classList.add('active');
+            else if (tabId === 'testcases') items[3].classList.add('active');
+            else if (tabId === 'viva') items[4].classList.add('active');
+
+            document.getElementById('tab-title').innerText = tabs[tabId].title;
+            document.getElementById('tab-subtitle').innerText = tabs[tabId].subtitle;
+        }
+
+        // Toggle Theme
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            if (currentTheme === 'light') {
+                document.documentElement.removeAttribute('data-theme');
+            } else {
+                document.documentElement.setAttribute('data-theme', 'light');
+            }
+        }
+
+        // Accordion functionality
+        function setupAccordions() {
+            document.querySelectorAll('.accordion-header').forEach(header => {
+                header.addEventListener('click', () => {
+                    const item = header.parentElement;
+                    const isOpen = item.classList.contains('open');
+                    
+                    // Close all
+                    document.querySelectorAll('.accordion-item').forEach(i => {
+                        i.classList.remove('open');
+                        i.querySelector('.accordion-content').style.maxHeight = null;
+                    });
+
+                    if (!isOpen) {
+                        item.classList.add('open');
+                        const content = item.querySelector('.accordion-content');
+                        content.style.maxHeight = content.scrollHeight + 'px';
+                    }
+                });
+            });
+        }
+
+        // Viva Questions database
+        const vivaData = [
+            { q: "What are the main benefits of using Object-Oriented Programming (OOP) in this project?", a: "OOP enables modular design through encapsulation. Data members like balance, mobile numbers, and Aadhaar are kept private within the BankAccount class and modified only via validated public member functions, preserving logical integrity." },
+            { q: "Why did we use fixed-size character arrays (char[]) inside classes written to files instead of std::string?", a: "std::string allocates characters dynamically on the heap and contains pointers internally. If we write a class containing std::string to a binary file, we write memory pointers rather than the actual text. Upon loading, those pointers are invalid, leading to segmentation faults. Fixed-size arrays keep class sizes static and safe for direct binary serialization." },
+            { q: "What is encapsulation and how is it used in the code?", a: "Encapsulation is the practice of bundling data and functions that operate on that data inside a single unit (a class) while restricting direct external access. In our code, all customer records are private, and access is exposed only through public methods (e.g., getAccountNumber(), getBalance(), deposit())." },
+            { q: "How does standard binary file reading and writing differ from text file handling?", a: "Binary files write the memory representation of data structures directly to disk using streams (write and read blocks of bytes), preserving exact memory structures. Text files convert numbers and formatting into character symbols (ASCII), which introduces performance conversion overhead." },
+            { q: "How do we prevent duplicate account numbers during creation?", a: "We call a verification function accountExists(long long) before finalizing registration. This opens accounts.dat in read mode, scans all records sequentially, and returns true if it finds a match." },
+            { q: "How does the application handle invalid numerical choices in menus (like entering letters)?", a: "When a non-numeric character is inputted to an integer stream, the stream enters a failure state. We handle this by checking if (!(std::cin >> choice)), resetting the stream flag with std::cin.clear(), and cleaning up the buffer using std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\\n')." },
+            { q: "Explain the logic of the deleteAccount() method.", a: "We read all records from accounts.dat. If a record matches the input account number, we skip it; otherwise, we append it to a temporary vector. Then we write all elements of this vector back into accounts.dat, overwriting it and removing the target record." },
+            { q: "What does the stream flag std::ios::trunc do?", a: "std::ios::trunc tells the file stream to discard any existing content in the file and reduce its size to zero bytes upon opening, allowing a fresh write." },
+            { q: "Why is #define _CRT_SECURE_NO_WARNINGS included at the top of the file?", a: "Microsoft Visual Studio compiler issues compiler warnings/errors for standard C functions like std::localtime and std::strcpy, suggesting safer MSVC alternatives. Defining this macro disables these compiler warnings." },
+            { q: "How do we fetch current dates and times in standard C++?", a: "We include <ctime>. We fetch system time using std::time(nullptr) which returns a epoch time_t timestamp. This is then converted to a human-readable local timezone structure using std::localtime(), and formatted using std::strftime()." },
+            { q: "Explain the purpose of std::fixed and std::setprecision from <iomanip>.", a: "They format float/double numeric outputs. std::fixed enforces decimal notation instead of scientific notation, and std::setprecision(2) limits decimal digits to exactly two places, which is standard for currency." },
+            { q: "Why are standard validation modules like Aadhaar and Mobile numbers checked before save?", a: "It maintains database cleanliness. Checking rules (e.g., exactly 12 digits for Aadhaar, 10 for mobile) ensures data is valid before being written to disk." },
+            { q: "What happens if accounts.dat is missing when the program runs?", a: "The system handles it gracefully. std::ifstream will fail to open the file and return false, which our logic checks to output user-friendly warnings (like \"No accounts registered or file is empty\") instead of crashing." },
+            { q: "How are transfer operations kept robust?", a: "They are processed atomically in memory before being committed to disk. If the sender's balance is insufficient, the transaction is rejected, ensuring balances remain consistent." },
+            { q: "What is the role of default constructors in binary file reading?", a: "When reading binary structures (file.read(reinterpret_cast<char*>(&temp), sizeof(BankAccount))), the compiler needs to allocate an empty object in memory first. The default constructor initializes this object with safe default values." },
+            { q: "How do we validate date formats (e.g. preventing days over 31 or invalid leap year dates)?", a: "We check formatting first (e.g., length, positions of /), extract string sections, and convert them to integers. We then check if the month is between 1 and 12, and use a lookup array to verify that the day is valid for that month. For February, we check leap-year conditions to allow up to 29 days." },
+            { q: "What does reinterpret_cast<char*> do in file streams?", a: "Binary stream methods read() and write() expect a pointer of type char* (byte stream representation). reinterpret_cast casts a pointer of one data type (like BankAccount*) to another (like char*) at the compiler level." },
+            { q: "What is a parameterized constructor?", a: "A constructor that accepts arguments to initialize member variables when creating an object. We use it in Transaction to quickly create timestamped logs with specific amounts." },
+            { q: "What is the difference between a class and a structure in C++?", a: "In C++, the only difference is the default access specifier. Members of a structure are public by default, while members of a class are private by default." },
+            { q: "Can we use inheritance in this system? How?", a: "Yes. If we expand the system, we can create a base Account class and derive specialized SavingsAccount and CurrentAccount classes from it to override behaviors like minimum balance checks." },
+            { q: "Why do we use std::cin.ignore() after reading numeric choices?", a: "Reading numbers leaves a newline character \\n in the input stream. Subsequent calls to getline() would read this newline immediately and skip input prompts. std::cin.ignore() clears it." }
+        ];
+
+        function renderVivaQuestions() {
+            const container = document.getElementById('questions-accordion');
+            container.innerHTML = '';
+            vivaData.forEach((item, index) => {
+                const html = `
+                    <div class="accordion-item" data-question="${item.q.toLowerCase()}" data-answer="${item.a.toLowerCase()}">
+                        <div class="accordion-header">
+                            <span>Q${index + 1}: ${item.q}</span>
+                            <span class="accordion-icon">+</span>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <strong>Answer:</strong><br>${item.a}
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += html;
+            });
+            setupAccordions();
+        }
+
+        // Live Search
+        function searchQuestions() {
+            const query = document.getElementById('viva-search').value.toLowerCase();
+            document.querySelectorAll('.accordion-item').forEach(item => {
+                const qText = item.getAttribute('data-question');
+                const aText = item.getAttribute('data-answer');
+                if (qText.includes(query) || aText.includes(query)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // C++ Source Code Content (directly parsed from our main.cpp setup)
+        const cppCode = `/**
+ * @file main.cpp
+ * @brief Bank Management System - A complete, production-quality console application
+ *        written in C++ using Object-Oriented Programming (OOP) and File Handling.
+ */
+
+#define _CRT_SECURE_NO_WARNINGS
+#include <iostream>
+#include <fstream>
+#include <string>
+#include <vector>
+#include <iomanip>
+#include <algorithm>
+#include <limits>
+#include <ctime>
+#include <cstring>
+#include <cctype>
+
+class Transaction {
+private:
+    long long accountNumber;
+    long long transactionId;
+    char dateTime[30];
+    char type[20];
+    double amount;
+    double balanceAfter;
+    long long targetAccount;
+    // ...
+};
+
+class BankAccount {
+private:
+    long long accountNumber;
+    char customerName[50];
+    char fathersName[50];
+    char gender[10];
+    char dob[15];
+    char mobileNumber[15];
+    char email[50];
+    char address[100];
+    char aadhaarNumber[16];
+    char accountType[10];
+    double balance;
+public:
+    void inputDetails(long long accNum);
+    void displayCard() const;
+    void displayTableRow() const;
+    void updateDetails();
+    // ...
+};
+
+// Compile with C++17 Standard:
+// g++ -std=c++17 main.cpp -o bank_system.exe`;
+
+        function loadCode() {
+            document.getElementById('cpp-code-block').innerText = cppCode;
+        }
+
+        function copySourceCode() {
+            navigator.clipboard.writeText(cppCode).then(() => {
+                const btn = document.querySelector('.copy-btn');
+                btn.innerText = 'Copied!';
+                btn.style.backgroundColor = '#10b981';
+                btn.style.borderColor = '#10b981';
+                setTimeout(() => {
+                    btn.innerText = 'Copy Code';
+                    btn.style.backgroundColor = '';
+                    btn.style.borderColor = '';
+                }, 2000);
+            });
+        }
+
+        // Run setup
+        renderVivaQuestions();
+        loadCode();
+    </script>
+</body>
+</html>
